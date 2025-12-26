@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>One Katipunan Condo – Color Palette</title>
+  <style>
+    :root {
+      --navy: #141A3C;
+      --slate-navy: #33415E;
+      --wine: #3D121B;
+      --brick: #82252F;
+      --offwhite: #EFEEEC;
+      --white: #FFFFFF;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--offwhite);
+      color: var(--navy);
+      margin: 0;
+      padding: 2rem;
+    }
+
+    h1 {
+      margin-top: 0;
+      margin-bottom: 0.25rem;
+    }
+
+    p {
+      margin-top: 0;
+      max-width: 480px;
+    }
+
+    .palette {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .swatch {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      background: #ffffff;
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+      border: none;
+      text-align: left;
+      padding: 0;
+    }
+
+    .swatch:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    }
+
+    .color-box {
+      height: 96px;
+    }
+
+    .info {
+      padding: 0.75rem 1rem 1rem;
+    }
+
+    .name {
+      font-weight: 600;
+      margin-bottom: 0.15rem;
+    }
+
+    .hex {
+      font-family: "SF Mono", Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-size: 0.9rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .hint {
+      font-size: 0.8rem;
+      color: #666;
+    }
+
+    .copied {
+      position: absolute;
+      right: 10px;
+      top: 10px;
+      background: rgba(0,0,0,0.78);
+      color: #fff;
+      font-size: 0.75rem;
+      padding: 3px 7px;
+      border-radius: 999px;
+      opacity: 0;
+      transform: translateY(-4px);
+      pointer-events: none;
+      transition: opacity 0.12s ease, transform 0.12s ease;
+    }
+
+    .swatch.copied-active .copied {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <h1>One Katipunan Condo – Color Palette</h1>
+  <p>Click any color to copy its hex code to your clipboard.</p>
+
+  <div class="palette">
+    <button class="swatch" data-hex="#141A3C" type="button">
+      <div class="color-box" style="background:#141A3C;"></div>
+      <div class="info">
+        <div class="name">Deep Navy Blue</div>
+        <div class="hex">#141A3C</div>
+        <div class="hint">Primary / investor CTA, hero backgrounds</div>
+      </div>
+      <div class="copied">Copied!</div>
+    </button>
+
+    <button class="swatch" data-hex="#33415E" type="button">
+      <div class="color-box" style="background:#33415E;"></div>
+      <div class="info">
+        <div class="name">Slate Navy</div>
+        <div class="hex">#33415E</div>
+        <div class="hint">Secondary accents, hover states</div>
+      </div>
+      <div class="copied">Copied!</div>
+    </button>
+
+    <button class="swatch" data-hex="#3D121B" type="button">
+      <div class="color-box" style="background:#3D121B;"></div>
+      <div class="info">
+        <div class="name">Deep Wine Maroon</div>
+        <div class="hex">#3D121B</div>
+        <div class="hint">Strong accents, headings</div>
+      </div>
+      <div class="copied">Copied!</div>
+    </button>
+
+    <button class="swatch" data-hex="#82252F" type="button">
+      <div class="color-box" style="background:#82252F;"></div>
+      <div class="info">
+        <div class="name">Rich Brick Maroon</div>
+        <div class="hex">#82252F</div>
+        <div class="hint">Dormer CTA buttons, highlights</div>
+      </div>
+      <div class="copied">Copied!</div>
+    </button>
+
+    <button class="swatch" data-hex="#EFEEEC" type="button">
+      <div class="color-box" style="background:#EFEEEC;"></div>
+      <div class="info">
+        <div class="name">Warm Light Gray / Off‑White</div>
+        <div class="hex">#EFEEEC</div>
+        <div class="hint">Page background, light sections, cards</div>
+      </div>
+      <div class="copied">Copied!</div>
+    </button>
+
+    <button class="swatch" data-hex="#FFFFFF" type="button">
+      <div class="color-box" style="background:#FFFFFF; border:1px solid #E0E0E0;"></div>
+      <div class="info">
+        <div class="name">Pure White</div>
+        <div class="hex">#FFFFFF</div>
+        <div class="hint">Content areas, text on dark backgrounds</div>
+      </div>
+      <div class="copied">Copied!</div>
+    </button>
+  </div>
+
+  <script>
+    document.querySelectorAll('.swatch').forEach(function(swatch) {
+      swatch.addEventListener('click', function() {
+        var hex = this.getAttribute('data-hex');
+        if (!hex) return;
+
+        function showCopied() {
+          swatch.classList.add('copied-active');
+          setTimeout(function () {
+            swatch.classList.remove('copied-active');
+          }, 900);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(hex).then(showCopied);
+        } else {
+          var tempInput = document.createElement('input');
+          tempInput.value = hex;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          showCopied();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
